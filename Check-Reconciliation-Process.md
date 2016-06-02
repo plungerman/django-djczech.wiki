@@ -78,8 +78,8 @@ CStr(Year(btchdate)) || "_" ||
 
 ## 2) Populate temp tables.
 
-`DROP TABLE tmp_voida;`
-`DROP TABLE tmp_voidb;`
+    `DROP TABLE tmp_voida;`
+    `DROP TABLE tmp_voidb;`
 
 `SELECT`
     `gltr_rec.gltr_no gltr_noa, gle_rec.jrnl_ref, gle_rec.doc_id as cknodoc_ida,`
@@ -336,9 +336,9 @@ CStr(Year(btchdate)) || "_" ||
 
 ## 10) send the results to business office
 
-`SELECT`
-    `*`
-`FROM`
-    `tmp_reconupdta `
-`ORDER BY`
-    `tmp_reconupdta.cknodoc_no;`
+`    SELECT`
+        `*`
+    `FROM`
+        `tmp_reconupdta `
+    `ORDER BY`
+        `tmp_reconupdta.cknodoc_no;`
