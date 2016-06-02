@@ -335,10 +335,11 @@ CStr(Year(btchdate)) || "_" ||
     `ccreconjb_rec.jbstatus = 'I';`
 
 ## 10) send the results to business office
-
-`    SELECT`
-        `*`
-    `FROM`
-        `tmp_reconupdta `
-    `ORDER BY`
-        `tmp_reconupdta.cknodoc_no;`
+<pre>
+SELECT
+    *
+FROM
+    tmp_reconupdta 
+ORDER BY
+    tmp_reconupdta.cknodoc_no;
+</pre>
