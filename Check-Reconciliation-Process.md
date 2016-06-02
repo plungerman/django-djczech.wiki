@@ -12,11 +12,11 @@ https://www.carthage.edu/djczech/reconciliation/cheque/data/
 
 jbimprt_date(operator entered) 
 
-INSERT INTO ccreconjb_rec
-   (jbimprt_date, jbstatus_date, jbchkno, jbchknolnk, jbstatus,
-    jbaction, jbaccount, jbamount, jbamountlnk, jbpayee)
-VALUES
-    ("2015-06-30","2015-06-24","253547","253547","I","","920","2.75","2.75","2015_06_30")
+> `INSERT INTO ccreconjb_rec`
+>    `(jbimprt_date, jbstatus_date, jbchkno, jbchknolnk, jbstatus,`
+>     `jbaction, jbaccount, jbamount, jbamountlnk, jbpayee)`
+> `VALUES`
+>     `("2015-06-30","2015-06-24","253547","253547","I","","920","2.75","2.75","2015_06_30")`
 
 ### MS Access Code:
 
