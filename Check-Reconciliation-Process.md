@@ -38,47 +38,49 @@ CStr(Year(btchdate)) || "_" ||
   CStr(Format(Day(btchdate),"00")) || "  " || Trim(jbpayee)
 </pre>
 
-### Python:
+### Python
 
-`# the uploaded CSV file`
-`bank_data = form.cleaned_data['bank_data']`
+<pre>
+# the uploaded CSV file
+bank_data = form.cleaned_data['bank_data']
 
-`fieldnames = (`
-    `"jbaccount","jbchkno","jbaction","jbamount","jbissue_date",`
-    `"jbpostd_dat","jbstatus","jbstatus_date","jbpayee"`
-`)`
+fieldnames = (
+    "jbaccount","jbchkno","jbaction","jbamount","jbissue_date",
+    "jbpostd_dat","jbstatus","jbstatus_date","jbpayee"
+)
 
-`# read the CSV file`
-`reader = csv.DictReader(bank_data, fieldnames)`
+# read the CSV file
+reader = csv.DictReader(bank_data, fieldnames)
 
-`fmt = "%m/%d/%Y"`
-`for r in reader:`
-    `try:`
-        `jbissue_date = datetime.strptime(r["jbissue_date"], fmt)`
-    `except:`
-        `jbissue_date = ""`
+fmt = "%m/%d/%Y"
+for r in reader:
+    try:
+        jbissue_date = datetime.strptime(r["jbissue_date"], fmt)
+    except:
+        jbissue_date = ""
 
-    `try:`
-        `jbstatus_date = datetime.strptime(r["jbstatus_date"], fmt)`
-    `except:`
-        `jbstatus_date = ""`
+    try:
+        jbstatus_date = datetime.strptime(r["jbstatus_date"], fmt)
+    except:
+        jbstatus_date = ""
 
-    `try:`
-        `jbamount = float(r["jbamount"][1:])`
-    `except:`
-        `jbamount = 0`
+    try:
+        jbamount = float(r["jbamount"][1:])
+    except:
+        jbamount = 0
 
-    `cheque = Cheque(`
-        `jbchkno=r["jbchkno"],jbchknolnk=r["jbchkno"],`
-        `jbstatus_date=jbstatus_date, jbstatus=r["jbstatus"],`
-        `jbaction=jbaction, jbaccount=r["jbaccount"],`
-        `jbamount=jbamount, jbamountlnk=jbamount,`
-        `jbissue_date=jbissue_date,`
-        `jbpostd_dat=r["jbpostd_dat"], jbpayee=r["jbpayee"]`
-    `)`
-    `# insert the data`
-    `session.add(cheque)`
-    `session.commit()`
+    cheque = Cheque(
+        jbchkno=r["jbchkno"],jbchknolnk=r["jbchkno"],
+        jbstatus_date=jbstatus_date, jbstatus=r["jbstatus"],
+        jbaction=jbaction, jbaccount=r["jbaccount"],
+        jbamount=jbamount, jbamountlnk=jbamount,
+        jbissue_date=jbissue_date,
+        jbpostd_dat=r["jbpostd_dat"], jbpayee=r["jbpayee"]
+    )
+    # insert the data
+    session.add(cheque)
+    session.commit()
+</pre>
 
 ## 2) Populate temp tables.
 
