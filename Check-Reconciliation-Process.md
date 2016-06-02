@@ -12,14 +12,17 @@ https://www.carthage.edu/djczech/reconciliation/cheque/data/
 
 jbimprt_date(operator entered) 
 
-> `INSERT INTO ccreconjb_rec`
->    `(jbimprt_date, jbstatus_date, jbchkno, jbchknolnk, jbstatus,`
->     `jbaction, jbaccount, jbamount, jbamountlnk, jbpayee)`
-> `VALUES`
->     `("2015-06-30","2015-06-24","253547","253547","I","","920","2.75","2.75","2015_06_30")`
+<pre>
+INSERT INTO ccreconjb_rec
+   (jbimprt_date, jbstatus_date, jbchkno, jbchknolnk, jbstatus,
+    jbaction, jbaccount, jbamount, jbamountlnk, jbpayee)
+VALUES
+    ("2015-06-30","2015-06-24","253547","253547","I","","920","2.75","2.75","2015_06_30")
+</pre>
 
 ### MS Access Code:
 
+<pre>
 [Enter Import Batch Date (mm/dd/yyyy):] AS btchdate,
 
 import_cache.jbcleard_date,
@@ -33,6 +36,7 @@ import_cache.jbamount,
 CStr(Year(btchdate)) || "_" ||
   CStr(Format(Month(btchdate),"00")) || "_" ||
   CStr(Format(Day(btchdate),"00")) || "  " || Trim(jbpayee)
+</pre>
 
 ### Python:
 
